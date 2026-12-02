@@ -26,6 +26,7 @@ import { Route as AdministradorIndexRouteImport } from './routes/administrador.i
 import { Route as AdministradorAgendasRouteImport } from './routes/administrador.agendas'
 import { Route as AdministradorConfiguracoesRouteImport } from './routes/administrador.configuracoes'
 import { Route as AdministradorEspecialidadesRouteImport } from './routes/administrador.especialidades'
+import { Route as AdministradorIndicadoresRouteImport } from './routes/administrador.indicadores'
 import { Route as AdministradorNotificacoesRouteImport } from './routes/administrador.notificacoes'
 import { Route as AdministradorProfissionaisRouteImport } from './routes/administrador.profissionais'
 import { Route as AdministradorUsuariosRouteImport } from './routes/administrador.usuarios'
@@ -127,6 +128,12 @@ const AdministradorEspecialidadesRoute =
     path: '/especialidades',
     getParentRoute: () => AdministradorRoute,
   } as any)
+const AdministradorIndicadoresRoute =
+  AdministradorIndicadoresRouteImport.update({
+    id: '/indicadores',
+    path: '/indicadores',
+    getParentRoute: () => AdministradorRoute,
+  } as any)
 const AdministradorNotificacoesRoute =
   AdministradorNotificacoesRouteImport.update({
     id: '/notificacoes',
@@ -214,6 +221,7 @@ export interface FileRoutesByFullPath {
   '/administrador/agendas': typeof AdministradorAgendasRoute
   '/administrador/configuracoes': typeof AdministradorConfiguracoesRoute
   '/administrador/especialidades': typeof AdministradorEspecialidadesRoute
+  '/administrador/indicadores': typeof AdministradorIndicadoresRoute
   '/administrador/notificacoes': typeof AdministradorNotificacoesRoute
   '/administrador/profissionais': typeof AdministradorProfissionaisRoute
   '/administrador/usuarios': typeof AdministradorUsuariosRoute
@@ -243,6 +251,7 @@ export interface FileRoutesByTo {
   '/administrador/agendas': typeof AdministradorAgendasRoute
   '/administrador/configuracoes': typeof AdministradorConfiguracoesRoute
   '/administrador/especialidades': typeof AdministradorEspecialidadesRoute
+  '/administrador/indicadores': typeof AdministradorIndicadoresRoute
   '/administrador/notificacoes': typeof AdministradorNotificacoesRoute
   '/administrador/profissionais': typeof AdministradorProfissionaisRoute
   '/administrador/usuarios': typeof AdministradorUsuariosRoute
@@ -276,6 +285,7 @@ export interface FileRoutesById {
   '/administrador/agendas': typeof AdministradorAgendasRoute
   '/administrador/configuracoes': typeof AdministradorConfiguracoesRoute
   '/administrador/especialidades': typeof AdministradorEspecialidadesRoute
+  '/administrador/indicadores': typeof AdministradorIndicadoresRoute
   '/administrador/notificacoes': typeof AdministradorNotificacoesRoute
   '/administrador/profissionais': typeof AdministradorProfissionaisRoute
   '/administrador/usuarios': typeof AdministradorUsuariosRoute
@@ -310,6 +320,7 @@ export interface FileRouteTypes {
     | '/administrador/agendas'
     | '/administrador/configuracoes'
     | '/administrador/especialidades'
+    | '/administrador/indicadores'
     | '/administrador/notificacoes'
     | '/administrador/profissionais'
     | '/administrador/usuarios'
@@ -339,6 +350,7 @@ export interface FileRouteTypes {
     | '/administrador/agendas'
     | '/administrador/configuracoes'
     | '/administrador/especialidades'
+    | '/administrador/indicadores'
     | '/administrador/notificacoes'
     | '/administrador/profissionais'
     | '/administrador/usuarios'
@@ -371,6 +383,7 @@ export interface FileRouteTypes {
     | '/administrador/agendas'
     | '/administrador/configuracoes'
     | '/administrador/especialidades'
+    | '/administrador/indicadores'
     | '/administrador/notificacoes'
     | '/administrador/profissionais'
     | '/administrador/usuarios'
@@ -524,6 +537,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdministradorEspecialidadesRouteImport
       parentRoute: typeof AdministradorRoute
     }
+    '/administrador/indicadores': {
+      id: '/administrador/indicadores'
+      path: '/indicadores'
+      fullPath: '/administrador/indicadores'
+      preLoaderRoute: typeof AdministradorIndicadoresRouteImport
+      parentRoute: typeof AdministradorRoute
+    }
     '/administrador/notificacoes': {
       id: '/administrador/notificacoes'
       path: '/notificacoes'
@@ -622,6 +642,7 @@ interface AdministradorRouteChildren {
   AdministradorAgendasRoute: typeof AdministradorAgendasRoute
   AdministradorConfiguracoesRoute: typeof AdministradorConfiguracoesRoute
   AdministradorEspecialidadesRoute: typeof AdministradorEspecialidadesRoute
+  AdministradorIndicadoresRoute: typeof AdministradorIndicadoresRoute
   AdministradorNotificacoesRoute: typeof AdministradorNotificacoesRoute
   AdministradorProfissionaisRoute: typeof AdministradorProfissionaisRoute
   AdministradorUsuariosRoute: typeof AdministradorUsuariosRoute
@@ -632,6 +653,7 @@ const AdministradorRouteChildren: AdministradorRouteChildren = {
   AdministradorAgendasRoute: AdministradorAgendasRoute,
   AdministradorConfiguracoesRoute: AdministradorConfiguracoesRoute,
   AdministradorEspecialidadesRoute: AdministradorEspecialidadesRoute,
+  AdministradorIndicadoresRoute: AdministradorIndicadoresRoute,
   AdministradorNotificacoesRoute: AdministradorNotificacoesRoute,
   AdministradorProfissionaisRoute: AdministradorProfissionaisRoute,
   AdministradorUsuariosRoute: AdministradorUsuariosRoute,
