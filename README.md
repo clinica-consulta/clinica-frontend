@@ -4,6 +4,7 @@
 
 **Projeto Integrador · SENAI**
 
+[![CI](https://github.com/clinica-consulta/clinica-frontend/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/clinica-consulta/clinica-frontend/actions/workflows/ci.yml)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
@@ -245,6 +246,7 @@ flowchart TD
 | **Médicos** | Cadastro, edição e exclusão completa (com as consultas do médico) |
 | **Especialidades** | Catálogo de especialidades |
 | **Agendas e horários** | Expediente semanal de cada médico e bloqueios |
+| **Indicadores e dados** | Absenteísmo, cancelamento, antecedência e efeito da confirmação com fórmula e interpretação; gráficos por mês, especialidade e antecedência; alertas; filtros por período, especialidade e fonte; qualidade dos dados (taxa de rejeição, completude, motivos e lotes importados); importação de histórico em CSV; exportação dos dados tratados; sensores da clínica (IoT) |
 | **Configurações** | Dados da clínica, convênios com as especialidades cobertas e valor da consulta particular |
 
 ### 8.5 Recursos comuns
@@ -337,6 +339,7 @@ A comunicação com a API está concentrada em `src/lib/api.ts`, que converte os
 | Padronização de código | ESLint e Prettier |
 | Build de produção | Vite (`npm run build`) |
 | Publicação | [Vercel](https://gestao-consultas.vercel.app) |
+| Integração contínua | GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)): ESLint, `tsc --noEmit`, build com artefato e busca de segredos com gitleaks a cada push e pull request |
 
 As instruções para executar o site localmente e publicá-lo estão no guia técnico [docs/desenvolvimento.md](docs/desenvolvimento.md).
 
