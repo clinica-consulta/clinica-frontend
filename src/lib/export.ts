@@ -5,7 +5,8 @@ export function downloadCsv(fileName: string, header: string[], rows: (string | 
     return /[";\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
   };
   const content = [header, ...rows].map((row) => row.map(cell).join(";")).join("\r\n");
-  const blob = new Blob([`﻿${content}`], { type: "text/csv;charset=utf-8" });
+  // BOM escrito como escape: o caractere invisível no código quebrava o ESLint (no-irregular-whitespace).
+  const blob = new Blob([`\uFEFF${content}`], { type: "text/csv;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;

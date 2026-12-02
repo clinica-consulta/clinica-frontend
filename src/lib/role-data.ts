@@ -8,6 +8,7 @@ import {
   CalendarCog,
   CalendarDays,
   CalendarPlus,
+  ChartNoAxesCombined,
   ClipboardCheck,
   Clock3,
   LayoutDashboard,
@@ -24,7 +25,7 @@ export type AppPath =
   | "/dashboard" | "/agenda" | "/consultas" | "/pacientes" | "/fila-espera" | "/medicos" | "/horarios" | "/notificacoes" | "/perfil"
   | "/paciente" | "/paciente/agendar" | "/paciente/notificacoes" | "/paciente/perfil"
   | "/profissional" | "/profissional/agenda" | "/profissional/pacientes" | "/profissional/disponibilidade" | "/profissional/notificacoes" | "/profissional/perfil"
-  | "/administrador" | "/administrador/usuarios" | "/administrador/profissionais" | "/administrador/especialidades" | "/administrador/agendas" | "/administrador/configuracoes" | "/administrador/notificacoes";
+  | "/administrador" | "/administrador/usuarios" | "/administrador/profissionais" | "/administrador/especialidades" | "/administrador/agendas" | "/administrador/configuracoes" | "/administrador/indicadores" | "/administrador/notificacoes";
 
 export type AppNavItem = {
   to: AppPath;
@@ -143,6 +144,7 @@ export const roleProfiles: Record<UserRole, RoleProfile> = {
       { to: "/administrador/profissionais", label: "Médicos", icon: Stethoscope },
       { to: "/administrador/especialidades", label: "Especialidades", icon: Tags, desktopOnly: true },
       { to: "/administrador/agendas", label: "Agendas e horários", short: "Agendas", icon: CalendarDays },
+      { to: "/administrador/indicadores", label: "Indicadores e dados", short: "Indicadores", icon: ChartNoAxesCombined, desktopOnly: true },
       { to: "/administrador/configuracoes", label: "Configurações", short: "Ajustes", icon: Settings },
     ],
   },

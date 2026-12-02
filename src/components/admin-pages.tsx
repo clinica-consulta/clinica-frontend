@@ -103,6 +103,8 @@ export function AdminDashboardPage() {
       <Button onClick={() => navigate({ to: "/administrador/profissionais" })} className="h-12 rounded-xl bg-avatar text-[15px] hover:bg-avatar/90"><Stethoscope />Gerenciar Médicos</Button>
       <Button variant="ghost" onClick={() => navigate({ to: "/administrador/usuarios" })} className="h-12 rounded-xl bg-card text-[15px] shadow-[0_1px_1px_rgb(0_0_0/5%)]"><UsersRound />Ver Usuários</Button>
       <Button variant="ghost" onClick={() => setReportOpen(true)} className="col-span-2 h-12 rounded-xl bg-card text-[15px] shadow-[0_1px_1px_rgb(0_0_0/5%)]"><BarChart3 />Relatório completo</Button>
+      {/* No celular a barra inferior já está cheia; os indicadores ficam acessíveis por aqui. */}
+      <Button variant="ghost" onClick={() => navigate({ to: "/administrador/indicadores" })} className="col-span-2 h-12 rounded-xl bg-card text-[15px] shadow-[0_1px_1px_rgb(0_0_0/5%)]"><TrendingUp />Indicadores e dados</Button>
     </div>
 
     <div className="mt-6 hidden gap-4 md:grid md:grid-cols-2 lg:grid-cols-3">
