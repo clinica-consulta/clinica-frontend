@@ -8,7 +8,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 ![Stripe](https://img.shields.io/badge/Pagamentos-Stripe-635BFF?logo=stripe&logoColor=white)
-![Vercel](https://img.shields.io/badge/Publicado%20na-Vercel-000000?logo=vercel&logoColor=white)
+![AWS](https://img.shields.io/badge/Publicado%20na-AWS%20EC2-FF9900?logo=amazonwebservices&logoColor=white)
 
 [Acessar o site](https://gestao-consultas.vercel.app) · [API](https://github.com/clinica-consulta/clinica-backend) · [Versões](https://github.com/clinica-consulta/clinica-frontend/releases) · [Quadro do projeto](https://github.com/orgs/clinica-consulta/projects/3)
 
@@ -294,7 +294,7 @@ Ao concluir, a interface consulta a API e exibe o comprovante. Pagamentos por Pi
 
 ```mermaid
 flowchart LR
-    U[Navegador do usuário] --> F[Interface web<br/>TanStack Start · Vercel]
+    U[Navegador do usuário] --> F[Interface web<br/>TanStack Start · AWS EC2 (Docker)]
     F -- HTTPS + token --> A[API REST<br/>clinica-backend]
     F -- Checkout embutido --> S[Stripe]
     A <--> S
@@ -311,7 +311,7 @@ flowchart LR
 | Componentes | Radix UI | Componentes acessíveis e sem estilo pré-definido |
 | Ícones | Lucide | Conjunto de ícones consistente |
 | Pagamentos | Stripe.js (Checkout embutido) | Pagamento dentro do site com conformidade PCI garantida pelo Stripe |
-| Hospedagem | Vercel | Publicação contínua a partir do repositório |
+| Hospedagem | AWS EC2 (AWS Academy) com Docker | Imagem publicada no GHCR pelo GitHub Actions; a instância atualiza sozinha. Passo a passo em [docs/deploy-aws.md](docs/deploy-aws.md). A Vercel fica como espelho |
 
 ### 11.3 Organização do código
 
@@ -336,7 +336,7 @@ A comunicação com a API está concentrada em `src/lib/api.ts`, que converte os
 | Verificação de tipos | TypeScript (`tsc --noEmit`) |
 | Padronização de código | ESLint e Prettier |
 | Build de produção | Vite (`npm run build`) |
-| Publicação | [Vercel](https://gestao-consultas.vercel.app) |
+| Publicação | AWS EC2 ([como publicar](docs/deploy-aws.md)) · espelho na [Vercel](https://gestao-consultas.vercel.app) |
 
 As instruções para executar o site localmente e publicá-lo estão no guia técnico [docs/desenvolvimento.md](docs/desenvolvimento.md).
 
