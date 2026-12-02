@@ -9,7 +9,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 ![Stripe](https://img.shields.io/badge/Pagamentos-Stripe-635BFF?logo=stripe&logoColor=white)
-![Vercel](https://img.shields.io/badge/Publicado%20na-Vercel-000000?logo=vercel&logoColor=white)
+![AWS](https://img.shields.io/badge/Publicado%20na-AWS%20EC2-FF9900?logo=amazonwebservices&logoColor=white)
 
 [Acessar o site](https://gestao-consultas.vercel.app) · [API](https://github.com/clinica-consulta/clinica-backend) · [Versões](https://github.com/clinica-consulta/clinica-frontend/releases) · [Quadro do projeto](https://github.com/orgs/clinica-consulta/projects/3)
 
@@ -186,7 +186,7 @@ flowchart TD
 | Consulta cancelada | O horário volta a ficar livre na agenda |
 | Consulta remarcada | O paciente precisa confirmar a nova data |
 | Especialidade ou convênio desativados | Deixam de aparecer no agendamento, mas o histórico continua visível |
-| Consulta particular realizada | O botão de pagamento aparece na consulta e nas notificações |
+| Consulta particular | O pedido de confirmação chega com o pagamento; a consulta só fica confirmada depois de pagar (on-line, no balcão ou pelo botão "Já paguei" de demonstração) |
 | Consulta marcada | Fica aguardando confirmação; o botão de confirmar só aparece para o paciente depois que a recepção envia o pedido de confirmação |
 | Cancelar ou remarcar | O paciente pode cancelar ou remarcar sem custo até o horário da consulta |
 | Consultas e agenda do médico | Abrem no dia de hoje e viram o dia sozinhas à meia-noite; setas para os outros dias e opção "Todas as datas" |
@@ -277,7 +277,7 @@ A interface foi projetada considerando usuários de todas as idades:
 
 ## 10. Pagamento da consulta
 
-Quando a consulta de um paciente do convênio **Particular** é registrada como realizada, o paciente recebe uma notificação de pagamento disponível. O pagamento é feito **dentro do próprio site**: o modal de pagamento exibe o **Checkout embutido do Stripe**, com as formas de pagamento ativas na conta da clínica.
+Para o paciente do convênio **Particular**, o pedido de confirmação da recepção já chega com o pagamento: a consulta só fica **confirmada depois que ele paga**. O botão "Pagar e confirmar" aparece na tela inicial e na notificação, e o modal de pagamento tem também o botão **"Já paguei (simulação)"**, que confirma sem cobrar nada, só para demonstração. Paciente de convênio continua confirmando com o botão "Confirmar presença". O pagamento é feito **dentro do próprio site**: o modal de pagamento exibe o **Checkout embutido do Stripe**, com as formas de pagamento ativas na conta da clínica.
 
 | Forma de pagamento | Experiência no site |
 |---|---|
@@ -296,7 +296,7 @@ Ao concluir, a interface consulta a API e exibe o comprovante. Pagamentos por Pi
 
 ```mermaid
 flowchart LR
-    U[Navegador do usuário] --> F[Interface web<br/>TanStack Start · Vercel]
+    U[Navegador do usuário] --> F[Interface web<br/>TanStack Start · AWS EC2 (Docker)]
     F -- HTTPS + token --> A[API REST<br/>clinica-backend]
     F -- Checkout embutido --> S[Stripe]
     A <--> S
@@ -313,7 +313,7 @@ flowchart LR
 | Componentes | Radix UI | Componentes acessíveis e sem estilo pré-definido |
 | Ícones | Lucide | Conjunto de ícones consistente |
 | Pagamentos | Stripe.js (Checkout embutido) | Pagamento dentro do site com conformidade PCI garantida pelo Stripe |
-| Hospedagem | Vercel | Publicação contínua a partir do repositório |
+| Hospedagem | AWS EC2 (AWS Academy) com Docker | Imagem publicada no GHCR pelo GitHub Actions; a instância atualiza sozinha. Passo a passo em [docs/deploy-aws.md](docs/deploy-aws.md). A Vercel fica como espelho |
 
 ### 11.3 Organização do código
 
@@ -338,8 +338,8 @@ A comunicação com a API está concentrada em `src/lib/api.ts`, que converte os
 | Verificação de tipos | TypeScript (`tsc --noEmit`) |
 | Padronização de código | ESLint e Prettier |
 | Build de produção | Vite (`npm run build`) |
-| Publicação | [Vercel](https://gestao-consultas.vercel.app) |
-| Integração contínua | GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)): ESLint, `tsc --noEmit`, build com artefato e busca de segredos com gitleaks a cada push e pull request |
+| Publicação | AWS EC2 ([como publicar](docs/deploy-aws.md)) · espelho na [Vercel](https://gestao-consultas.vercel.app) |
+| Integração contínua | GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)): ESLint, `tsc --noEmit`, build com artefato e busca de segredos com gitleaks a cada push e pull request; imagem Docker com smoke test e publicação no GHCR para a AWS ([`.github/workflows/imagem.yml`](.github/workflows/imagem.yml)) |
 
 As instruções para executar o site localmente e publicá-lo estão no guia técnico [docs/desenvolvimento.md](docs/desenvolvimento.md).
 
