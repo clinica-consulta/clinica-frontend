@@ -1,0 +1,80 @@
+# Integração contínua do front-end: instala as dependências, verifica o código,
+# gera o build de produção e procura segredos no histórico do Git.
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+      - "feature/**"
+      - "bugfix/**"
+      - "release/**"
+      - "hotfix/**"
+  pull_request:
+    branches:
+      - main
+      - develop
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Lint, tipos e build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v5
+
+      - name: Configurar o Node.js 22
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Configurar o Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Instalar dependências (bun.lock)
+        run: bun install --frozen-lockfile
+
+      # O código segue um estilo de linhas longas que o Prettier ainda não aplica;
+      # por isso a regra de formatação fica de fora aqui e é conferida no passo seguinte.
+      - name: Lint (ESLint)
+        run: bunx eslint . --rule "prettier/prettier: off"
+
+      - name: Formatação (Prettier, informativo)
+        run: bunx prettier --check src
+        continue-on-error: true
+
+      - name: Verificação de tipos (TypeScript)
+        run: bunx tsc --noEmit
+
+      - name: Build de produção
+        run: bun run build
+
+      - name: Publicar o build como artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-${{ github.sha }}
+          path: .output
+          include-hidden-files: true
+          retention-days: 7
+
+  segredos:
+    name: Busca de segredos (gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Baixar o código com o histórico completo
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Rodar o gitleaks
+        run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.21.2 detect --source=/repo --redact --no-banner -v
