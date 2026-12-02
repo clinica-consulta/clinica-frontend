@@ -30,10 +30,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Baixar o código
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Configurar o Node.js 22
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v7
         with:
           node-version: 22
 
@@ -46,7 +46,7 @@ jobs:
       # O código segue um estilo de linhas longas que o Prettier ainda não aplica;
       # por isso a regra de formatação fica de fora aqui e é conferida no passo seguinte.
       - name: Lint (ESLint)
-        run: bunx eslint . --rule "prettier/prettier: off"
+        run: 'bunx eslint . --rule "prettier/prettier: off"'
 
       - name: Formatação (Prettier, informativo)
         run: bunx prettier --check src
@@ -59,7 +59,7 @@ jobs:
         run: bun run build
 
       - name: Publicar o build como artefato
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: build-${{ github.sha }}
           path: .output
@@ -72,7 +72,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Baixar o código com o histórico completo
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
