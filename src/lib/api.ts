@@ -220,3 +220,127 @@ export const fromApi = {
 
 /** Usuário logado, como devolvido por /auth/login e /auth/me. */
 export type ApiUser = { id: string; nome: string; email: string; telefone?: string; tipo: ApiRole; paciente: string | null; profissional: string | null };
+
+/* ---------- Indicadores, dados tratados e telemetria (PI: Ciência de Dados e IoT) ---------- */
+
+export type FonteDados = "todas" | "historico" | "sistema";
+
+export type FiltrosIndicadores = { de?: string; ate?: string; especialidade?: string; fonte?: FonteDados };
+
+/** Contagens de consultas por recorte (mês, especialidade, dia da semana, antecedência). */
+export type ContagemConsultas = { total: number; realizadas: number; faltas: number; canceladas: number; absenteismo: number | null; cancelamento: number | null };
+
+export type Indicador = {
+  chave: string;
+  nome: string;
+  valor: number | null;
+  unidade: "%" | "dias" | "p.p." | "R$";
+  formula: string;
+  numerador: number | null;
+  denominador: number | null;
+  meta?: string;
+  interpretacao: string;
+};
+
+export type AlertaIndicador = { tipo: string; especialidade: string; valor: number; limite: number; mensagem: string };
+
+export type RespostaIndicadores = {
+  filtros: FiltrosIndicadores;
+  periodo: { de: string | null; ate: string | null };
+  totais: ContagemConsultas;
+  indicadores: Indicador[];
+  porEspecialidade: ({ especialidade: string } & ContagemConsultas)[];
+  porMes: ({ mes: string } & ContagemConsultas)[];
+  porDiaSemana: ({ dia: number; nome: string } & ContagemConsultas)[];
+  porAntecedencia: ({ faixa: string } & ContagemConsultas)[];
+  alertas: AlertaIndicador[];
+};
+
+export type LoteImportacao = {
+  id: string;
+  arquivo: string;
+  origem: string;
+  status: "Concluído" | "Falhou" | "Processando";
+  linhasLidas: number;
+  aceitas: number;
+  rejeitadas: number;
+  porMotivo: Record<string, number>;
+  erro: string;
+  duracaoMs: number;
+  createdAt: string;
+};
+
+export type RejeicaoImportacao = { linha: number; idRegistro: string; motivos: string[] };
+
+export type DetalheLote = LoteImportacao & { rejeicoes: RejeicaoImportacao[]; descricaoMotivos: Record<string, string> };
+
+export type QualidadeDados = {
+  lotes: number;
+  linhasLidas: number;
+  aceitas: number;
+  rejeitadas: number;
+  taxaRejeicao: number | null;
+  porMotivo: { motivo: string; descricao: string; quantidade: number }[];
+  registrosArmazenados: number;
+  completude: { idadePaciente: number | null; confirmouPresenca: number | null; convenio: number | null; canal: number | null };
+  ultimaImportacao: LoteImportacao | null;
+};
+
+export type ResumoSensor = {
+  dispositivo: string;
+  tipo: string;
+  nome: string;
+  unidade: string;
+  faixa: { min: number; max: number };
+  leituras: number;
+  minimo: number | null;
+  maximo: number | null;
+  media: number | null;
+  ultimoValor: number | null;
+  ultimaLeitura: string | null;
+  conformidade: number | null;
+  situacao: "Normal" | "Fora do limite";
+};
+
+export type ResumoTelemetria = { janelaHoras: number; sensores: ResumoSensor[] };
+
+/** Monta a query string só com os filtros preenchidos. */
+function filtrosQuery(filtros: FiltrosIndicadores) {
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(filtros)) if (value) params.set(key, value);
+  const query = params.toString();
+  return query ? `?${query}` : "";
+}
+
+export const dadosApi = {
+  indicadores: (filtros: FiltrosIndicadores = {}) => api<RespostaIndicadores>("GET", `/indicadores${filtrosQuery(filtros)}`),
+  importacoes: () => api<LoteImportacao[]>("GET", "/dados/importacoes"),
+  importacao: (id: string) => api<DetalheLote>("GET", `/dados/importacoes/${id}`),
+  /** Envia o CSV como texto (lido no navegador). Só o administrador pode importar. */
+  importar: (arquivo: string, conteudo: string, origem?: string) => api<LoteImportacao>("POST", "/dados/importacoes", { arquivo, conteudo, ...(origem && { origem }) }),
+  qualidade: () => api<QualidadeDados>("GET", "/dados/qualidade"),
+  telemetria: (horas = 24) => api<ResumoTelemetria>("GET", `/telemetria/resumo?horas=${horas}`),
+  /** Baixa o CSV dos atendimentos tratados. Precisa do token, por isso fetch + blob em vez de link. */
+  async exportarCsv(filtros: FiltrosIndicadores = {}) {
+    const token = tokenStore.get();
+    let response: Response;
+    try {
+      response = await fetch(`${API_URL}/dados/atendimentos.csv${filtrosQuery(filtros)}`, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
+    } catch {
+      throw new ApiError(`Não foi possível falar com a API em ${API_URL}. Ela está rodando?`, 0);
+    }
+    if (!response.ok) {
+      const data = (await response.json().catch(() => ({}))) as { mensagem?: string };
+      throw new ApiError(data.mensagem || `Erro ${response.status}`, response.status);
+    }
+    const blob = await response.blob();
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "atendimentos-tratados.csv";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  },
+};
